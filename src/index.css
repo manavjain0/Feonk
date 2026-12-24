@@ -1,0 +1,949 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Block selecting/copying text and dragging images site-wide (form fields stay usable) */
+html,
+body,
+body * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+input,
+textarea,
+[contenteditable='true'] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+img,
+svg,
+video {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
+
+/* Corporate office-grade typography across all landing sections & inner UI */
+.captured-landing,
+.captured-landing > div,
+.captured-landing h1,
+.captured-landing h2,
+.captured-landing h3,
+.captured-landing h4,
+.captured-landing h5,
+.captured-landing h6,
+.captured-landing p,
+.captured-landing a,
+.captured-landing button,
+.captured-landing li,
+.captured-landing td,
+.captured-landing th,
+.captured-landing label,
+.captured-landing input,
+.captured-landing select,
+.captured-landing textarea,
+.captured-landing .role-title,
+.captured-landing .role-description,
+.captured-landing .stat strong,
+.captured-landing .metric-number {
+  font-family: 'Geist', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+.captured-landing pre,
+.captured-landing code,
+.captured-landing .code,
+.captured-landing .code-line {
+  font-family: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+.captured-landing h1,
+.captured-landing h2,
+.captured-landing h3 {
+  letter-spacing: -0.025em;
+}
+
+.captured-landing .metric-number,
+.captured-landing .stat strong,
+.captured-landing td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preserve editorial Newsreader italic serif inside ItalicSweepScrollText */
+.captured-landing .ist-p,
+.captured-landing .ist-p span {
+  font-family: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif !important;
+}
+
+/* Preserve exact captured typography & Tailwind reset restoration inside Customer Success Stories */
+:where(.customer-success-stories-root) :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+
+:where(.customer-success-stories-root) :where(img, svg) {
+  max-width: revert;
+  height: revert;
+}
+
+.captured-landing .customer-success-stories-root,
+.captured-landing .customer-success-stories-root p,
+.captured-landing .customer-success-stories-root a,
+.captured-landing .customer-success-stories-root span,
+.captured-landing .customer-success-stories-root strong {
+  font-family: 'Geist', system-ui, sans-serif !important;
+}
+
+.captured-landing .customer-success-stories-root .intro h2,
+.captured-landing .customer-success-stories-root .intro h2 .highlight {
+  font-family: 'Geist', system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+/* Preserve exact captured typography & Tailwind reset restoration inside Industry Recognition */
+:where(.industry-recognition-and-root) :where(ol, ul) {
+  list-style: revert;
+  margin: revert;
+  padding: revert;
+}
+
+:where(.industry-recognition-and-root) :where(img, svg) {
+  max-width: revert;
+  height: revert;
+}
+
+.captured-landing .industry-recognition-and-root,
+.captured-landing .industry-recognition-and-root .rating > span {
+  font-family: 'Geist', system-ui, sans-serif !important;
+}
+
+.captured-landing .industry-recognition-and-root h2,
+.captured-landing .industry-recognition-and-root h2 span {
+  font-family: 'Geist', system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+/* Lenis smooth scroll base hygiene (prevents native smooth scroll conflict) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* ============================================================================
+   FULL-WIDTH EDGE-TO-EDGE RESPONSIVE STRETCH ACROSS ALL 18 CAPTURED SECTIONS
+   Expands narrow 1080px containers cleanly across the viewport with crisp
+   edge padding while preserving internal fixed-ratio art & sticky scrolling.
+   ============================================================================ */
+.captured-landing {
+  width: 100%;
+  --edge-pad: clamp(20px, 3.4vw, 56px);
+}
+
+.captured-landing .revenueos-for-subscription-root .hero-copy {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: var(--edge-pad) !important;
+  padding-top: 138px !important;
+  box-sizing: border-box !important;
+}
+
+.captured-landing .revenueos-for-subscription-root #revenue-hero {
+  height: auto !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Behind-layer right-side FeonkPay visual: shifted cleanly to RIGHT edge, both people clearly visible, soft LEFT & BOTTOM fade */
+.captured-landing .revenueos-for-subscription-root .feonk-hero-bg-visual {
+  position: absolute !important;
+  top: 96px !important;
+  right: 0 !important;
+  width: 46% !important;
+  height: 364px !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .feonk-hero-bg-visual img {
+  display: block !important;
+  width: 132% !important;
+  height: 100% !important;
+  margin-left: 18px !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: 0% 8% !important;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 5%,
+    #000000 13%,
+    #000000 100%
+  ) !important;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.55) 5%,
+    #000000 13%,
+    #000000 100%
+  ) !important;
+}
+
+/* Soft tight fade on LEFT (keeping both people crisp) and smooth BOTTOM fade above hero-band & notch — ZERO fade on right edge */
+.captured-landing .revenueos-for-subscription-root .feonk-hero-right-fade {
+  position: absolute !important;
+  inset: 0 !important;
+  background: linear-gradient(
+    to right,
+    #ffffff 0%,
+    rgba(255, 255, 255, 0.65) 4%,
+    rgba(255, 255, 255, 0.16) 9%,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0) 100%
+  ),
+  linear-gradient(
+    to top,
+    #ffffff 0%,
+    #ffffff 6%,
+    rgba(255, 255, 255, 0.78) 14%,
+    rgba(255, 255, 255, 0.28) 24%,
+    rgba(255, 255, 255, 0) 36%
+  ) !important;
+}
+
+/* Keep hero copy & dark hero-band cleanly IN FRONT of the right-side photo */
+.captured-landing .revenueos-for-subscription-root .hero-copy {
+  position: relative !important;
+  z-index: 3 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .hero-band {
+  position: relative !important;
+  z-index: 4 !important;
+  margin-top: 46px !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .intro-left {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 24px !important;
+  max-width: 58% !important;
+}
+
+@media (max-width: 1023px) {
+  .captured-landing .revenueos-for-subscription-root .feonk-hero-bg-visual {
+    position: relative !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: 220px !important;
+    margin-top: 112px !important;
+    margin-bottom: -90px !important;
+    opacity: 0.9 !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .hero-copy {
+    padding-top: 24px !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .intro-left {
+    max-width: 100% !important;
+  }
+}
+
+/* Single-piece mathematically symmetrical precision curve notch on hero-band */
+.captured-landing .revenueos-for-subscription-root .notch {
+  position: absolute !important;
+  top: -1px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 436px !important;
+  height: 51px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .notch svg.notch-curve {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 436px !important;
+  height: 51px !important;
+  margin: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .notch p {
+  position: relative !important;
+  z-index: 1 !important;
+  background: transparent !important;
+  width: auto !important;
+  height: 50px !important;
+  margin: 1px 0 0 !important;
+  padding: 0 18px 5px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+
+@media (max-width: 480px) {
+  .captured-landing .revenueos-for-subscription-root .notch {
+    transform: translateX(-50%) scale(0.82) !important;
+    transform-origin: top center !important;
+  }
+}
+
+/* Single-piece precision curve notch for Section 13 Onboarding switch */
+.captured-landing .sdk-integration-setup-root .switch {
+  top: -2px !important;
+  width: 492px !important;
+  height: 74px !important;
+  padding: 5px 0 0 !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+}
+
+.captured-landing .sdk-integration-setup-root .switch svg.switch-curve {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 492px !important;
+  height: 74px !important;
+  display: block !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
+}
+
+.captured-landing .sdk-integration-setup-root .switch .mode-tabs {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+.captured-landing .sdk-integration-setup-root .mode-tabs button:first-of-type {
+  width: 158px !important;
+}
+
+.captured-landing .sdk-integration-setup-root .mode-tabs button:last-of-type {
+  width: 160px !important;
+}
+
+@media (max-width: 639px) {
+  .captured-landing .sdk-integration-setup-root .switch {
+    top: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    padding: 0 !important;
+  }
+
+  .captured-landing .sdk-integration-setup-root .switch svg.switch-curve {
+    display: none !important;
+  }
+
+  .captured-landing .sdk-integration-setup-root .mode-tabs button:first-of-type,
+  .captured-landing .sdk-integration-setup-root .mode-tabs button:last-of-type {
+    width: auto !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .captured-landing .revenueos-for-subscription-root .intro {
+    height: auto !important;
+    min-height: 164px !important;
+    gap: clamp(32px, 4vw, 72px) !important;
+    align-items: center !important;
+    margin-top: 28px !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .intro h1 {
+    font-size: clamp(50px, 4.15vw, 72px) !important;
+    line-height: 1.09 !important;
+    letter-spacing: -0.038em !important;
+    transform: none !important;
+    flex: 1 1 55% !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .hero-icon {
+    width: clamp(58px, 4.35vw, 76px) !important;
+    margin: 0 12px 0 18px !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .hero-icon .mark {
+    width: clamp(58px, 4.35vw, 76px) !important;
+    height: clamp(58px, 4.35vw, 76px) !important;
+    bottom: -0.22em !important;
+    border-radius: 16px !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .intro-right {
+    width: min(43%, 600px) !important;
+    flex: 0 1 43% !important;
+    align-self: center !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .intro-right p {
+    font-size: clamp(18px, 1.32vw, 21.5px) !important;
+    line-height: 1.52 !important;
+    margin: 0 0 24px !important;
+    color: #55544e !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .hero-actions {
+    gap: 12px !important;
+  }
+
+  .captured-landing .revenueos-for-subscription-root .hero-actions .button {
+    height: 48px !important;
+    padding: 0 24px !important;
+    font-size: 15px !important;
+    border-radius: 10px !important;
+  }
+}
+
+.captured-landing .revenueos-for-subscription-root .art,
+.captured-landing .revenueos-for-subscription-root .showcase {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .art {
+  padding-inline: var(--edge-pad) !important;
+}
+
+/* Executive corporate office backdrop & showcase card styling for Hero Band */
+.captured-landing .revenueos-for-subscription-root .aurora {
+  background:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 46%,
+      rgba(255, 255, 255, 0.16) 62%,
+      rgba(255, 255, 255, 0.62) 78%,
+      rgba(255, 255, 255, 0.94) 92%,
+      #ffffff 100%
+    ),
+    radial-gradient(
+      62% 52% at 50% 24%,
+      rgba(125, 59, 237, 0.22) 0%,
+      rgba(91, 33, 200, 0.1) 46%,
+      rgba(20, 22, 38, 0) 80%
+    ),
+    radial-gradient(
+      45% 42% at 84% 18%,
+      rgba(94, 205, 159, 0.08) 0%,
+      rgba(20, 22, 38, 0) 70%
+    ),
+    linear-gradient(rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.038) 1px, transparent 1px),
+    linear-gradient(180deg, #131524 0%, #1a1d32 42%, #242742 74%, #eceef5 100%) !important;
+  background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px, 100% 100% !important;
+  background-color: #131524 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .pixels {
+  opacity: 0.24 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .showcase {
+  background: rgba(255, 255, 255, 0.09) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 28px 64px -18px rgba(10, 12, 26, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+  border-radius: 20px !important;
+  padding: 10px !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .tablist button {
+  background: #eff1f6 !important;
+  border-right: 1px solid #dfe3ec !important;
+  color: #4b5267 !important;
+  font-weight: 500 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .tablist button:hover {
+  background: #f7f8fb !important;
+  color: #1d1036 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .tablist button.active {
+  background: #ffffff !important;
+  color: #151829 !important;
+  font-weight: 600 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .tablist button i {
+  background: #7d3bed !important;
+  height: 2.5px !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .panel {
+  width: 100% !important;
+  background:
+    linear-gradient(rgba(23, 28, 48, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 28, 48, 0.025) 1px, transparent 1px),
+    #f5f7fb !important;
+  background-size: 28px 28px, 28px 28px, 100% 100% !important;
+  border-radius: 0 0 12px 12px !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .windows {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 20px !important;
+  gap: 18px !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .agent {
+  background: linear-gradient(180deg, #161927 0%, #121521 100%) !important;
+  border: 1px solid #282d42 !important;
+  color: #eef1f7 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 24px -8px rgba(15, 18, 34, 0.28) !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .agent-head {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .agent-head i {
+  background: #5ecd9f !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .prompt {
+  background: #20253a !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  color: #f4f6fb !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .reply,
+.captured-landing .revenueos-for-subscription-root .checklist {
+  color: #c5cbe0 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .check,
+.captured-landing .revenueos-for-subscription-root .agent .reply:first-letter {
+  color: #5ecd9f !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .checklist i {
+  background: #5ecd9f !important;
+  color: #0e1e18 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .dashboard {
+  flex: 1 1 0% !important;
+  width: auto !important;
+  min-width: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e2e6f0 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 20px -10px rgba(20, 24, 46, 0.08) !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .dashboard-head {
+  background: #fbfcfe !important;
+  border-bottom: 1px solid #e7eaf2 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .acq-card.match {
+  background: linear-gradient(135deg, #f8f9fd 0%, #f1effb 100%) !important;
+  border-color: #e3e6f0 !important;
+}
+
+.captured-landing .revenueos-for-subscription-root .acq-card.finance {
+  background: #f9fafc !important;
+  border-color: #e3e6f0 !important;
+}
+
+.captured-landing .trusted-by-app-publishers-root .trusted-inner {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: var(--edge-pad) !important;
+  box-sizing: border-box !important;
+  justify-content: space-between !important;
+  gap: clamp(28px, 4vw, 64px) !important;
+}
+
+.captured-landing .built-for-every-team-root .container,
+.captured-landing .the-sdk-and-backend-that-root .container,
+.captured-landing .adapty-at-scale-root .container,
+.captured-landing .build-and-test-your-purchase-root .container,
+.captured-landing .see-revenue-in-real-time-root .container,
+.captured-landing .more-ways-to-grow-root .container,
+.captured-landing .reliability-and-compliance-root .container,
+.captured-landing .integrations-root .container,
+.captured-landing .customer-stories-root .container,
+.captured-landing .revenueos-closing-call-to-root .container,
+.captured-landing .user-acquisition-root .container {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: var(--edge-pad) !important;
+  box-sizing: border-box !important;
+}
+
+/* Remove huge dead vertical gap between Section 03 (Built for every retail business) and Section 04 (Core financial infrastructure) */
+.captured-landing .built-for-every-team-root .roles-section {
+  min-height: 0 !important;
+  padding: 72px 0 36px !important;
+}
+
+.captured-landing .built-for-every-team-root .pin-space {
+  height: auto;
+}
+
+.captured-landing .the-sdk-and-backend-that-root #infrastructure {
+  padding: 28px 0 60px !important;
+}
+
+.captured-landing .pricing-call-to-action-root #pricing-cta {
+  padding-inline: var(--edge-pad) !important;
+  box-sizing: border-box !important;
+}
+
+.captured-landing .pricing-call-to-action-root .pricing-card {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.captured-landing .pricing-call-to-action-root .pricing-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: clamp(24px, 4vw, 64px) !important;
+  box-sizing: border-box !important;
+}
+
+.captured-landing .sdk-integration-setup-root #get-started {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: var(--edge-pad) !important;
+  box-sizing: border-box !important;
+}
+
+.captured-landing .sdk-integration-setup-root .panel-wrap {
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+.captured-landing .revenueos-closing-call-to-root .cta-card,
+.captured-landing .revenueos-closing-call-to-root .cta-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.captured-landing .footer-root footer,
+.captured-landing .footer-root .wordmark-wrap {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding-inline: var(--edge-pad) !important;
+  box-sizing: border-box !important;
+}
+
+/* Stretch inner FeonkPay page containers fluidly across the screen */
+.max-w-7xl {
+  max-width: 100% !important;
+}
+
+/* Smooth GPU-composited motion across sticky & interactive elements */
+.captured-landing .sticky,
+.captured-landing .quote-stick,
+.captured-landing .pin {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+.captured-landing a,
+.captured-landing button {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Zero-specificity restoration of browser defaults inside the 18 captured sections
+   so Tailwind Preflight never breaks captured layout, media sizing, or typography */
+:where(.captured-landing) :where(img, svg, video, canvas) {
+  display: revert;
+  max-width: revert;
+  height: revert;
+}
+
+:where(.captured-landing) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, figure, blockquote) {
+  margin: revert;
+  padding: revert;
+  font-size: revert;
+  font-weight: revert;
+  list-style: revert;
+}
+
+:where(.captured-landing) :where(button, input, select, textarea) {
+  font: revert;
+  color: revert;
+  background: revert;
+  border: revert;
+}
+
+.font-numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv05" 1;
+}
+
+.bg-feonk-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDownMenu {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Kinetic Splash Screen Keyframes */
+@keyframes fpPathReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes mintBarSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) scaleX(0.35);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
+  }
+}
+
+@keyframes wordmarkRise {
+  0% {
+    opacity: 0;
+    transform: translateY(105%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes taglineSettle {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.14em;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.005em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes auroraDrift1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(45px, 28px) scale(1.12);
+  }
+}
+
+@keyframes auroraDrift2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(-40px, -24px) scale(1.1);
+  }
+}
+
+@keyframes ringExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-page-enter {
+  animation: pageFadeIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-dropdown {
+  animation: slideDownMenu 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-hero-rise {
+  animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.6s ease-in-out infinite;
+}
+
+.animate-fp-path {
+  transform-origin: center;
+  animation: fpPathReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-mint-bar {
+  transform-origin: left center;
+  animation: mintBarSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.animate-wordmark-rise {
+  animation: wordmarkRise 0.68s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+
+.animate-tagline-settle {
+  animation: taglineSettle 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+}
+
+.animate-aurora-1 {
+  animation: auroraDrift1 7s ease-in-out infinite;
+}
+
+.animate-aurora-2 {
+  animation: auroraDrift2 8.5s ease-in-out infinite;
+}
+
+.animate-ring-expand {
+  animation: ringExpand 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-fade-in-fast {
+  animation: pageFadeIn 0.5s ease-out both;
+}
+
+.bento-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease;
+}
+
+.bento-hover:hover {
+  transform: translateY(-4px);
+}
+
+.pill-btn {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.pill-btn:hover {
+  transform: translateY(-1.5px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
+
+
+/* ---------- Site-Wide 60–120fps Smoothness & GPU Compositing ---------- */
+html {
+  /* Never fight Lenis inertial smoothing with CSS smooth scrolling */
+  scroll-behavior: auto !important;
+}
+
+/* Isolate heavy paint/layout work per section so scrolling never triggers full-page relayout */
+.captured-landing > .customer-success-stories-root,
+.captured-landing > .feonk-stats-band-root,
+.captured-landing > .feonk-voices-root,
+.captured-landing > .customer-stories-root {
+  contain: layout style;
+}
+
+/* Promote sticky & animated layers onto their own GPU compositor layers */
+.scroll-expand-hero-root .se-stage,
+.agent-workspace-root .sticky,
+.servicepay-page-root .orbital-sticky-stage {
+  will-change: transform;
+  transform: translateZ(0);
+}

@@ -1,0 +1,89 @@
+{
+  "groups": [
+    {
+      "title": "Banking & Transfers",
+      "links": [
+        { "text": "AePS Banking", "href": "/services/aeps" },
+        { "text": "Micro ATM", "href": "/services/micro-atm" },
+        { "text": "Domestic Money Transfer", "href": "/services/money-transfer" },
+        { "text": "Additional Services", "href": "/services/additional-services" }
+      ]
+    },
+    {
+      "title": "Payments & Utilities",
+      "links": [
+        { "text": "Digital Payments & QR", "href": "/services/digital-payments" },
+        { "text": "BBPS & Bill Payments", "href": "/services/bbps-bill-payments" },
+        { "text": "Recharge Services", "href": "/services/recharge" },
+        { "text": "Travel Bookings", "href": "/services/travel" },
+        { "text": "Insurance Facilitation", "href": "/services/insurance" }
+      ]
+    },
+    {
+      "title": "Partners",
+      "links": [
+        { "text": "Become a Retailer", "href": "/retailers" },
+        { "text": "Become a Distributor", "href": "/distributors" },
+        { "text": "Partner Enquiry", "href": "/contact" },
+        { "text": "Partner Portal Login", "href": "/login" }
+      ]
+    },
+    {
+      "title": "Portal Prototypes",
+      "links": [
+        { "text": "Retailer Dashboard UI", "href": "/dashboard/retailer" },
+        { "text": "Distributor Dashboard UI", "href": "/dashboard/distributor" },
+        { "text": "Forgot Password", "href": "/forgot-password" }
+      ]
+    },
+    {
+      "title": "Company",
+      "links": [
+        { "text": "About Us", "href": "/about" },
+        { "text": "Why FeonkPay", "href": "/why-feonkpay" },
+        { "text": "All Services Directory", "href": "/services" },
+        { "text": "Contact Us", "href": "/contact" }
+      ]
+    },
+    {
+      "title": "Resources",
+      "links": [
+        { "text": "Help Center & Guides", "href": "/resources" },
+        { "text": "Frequently Asked Questions", "href": "/faq" },
+        { "text": "Retailer Guide", "href": "/resources" },
+        { "text": "Distributor Guide", "href": "/resources" }
+      ]
+    },
+    {
+      "title": "Legal & Policies",
+      "links": [
+        { "text": "Terms & Conditions", "href": "/legal/terms-and-conditions" },
+        { "text": "Privacy Policy", "href": "/legal/privacy-policy" },
+        { "text": "Refund & Cancellation", "href": "/legal/refund-cancellation-policy" },
+        { "text": "Platform Disclaimer", "href": "/legal/disclaimer" },
+        { "text": "Grievance Redressal", "href": "/legal/grievance-redressal" }
+      ]
+    },
+    {
+      "title": "Compliance & Security",
+      "links": [
+        { "text": "Security Policy", "href": "/legal/security-policy" },
+        { "text": "AML & Fraud Guidelines", "href": "/legal/aml-fraud-prevention" },
+        { "text": "Data Protection Policy", "href": "/legal/data-protection-policy" }
+      ]
+    },
+    {
+      "title": "Partner Agreements",
+      "links": [
+        { "text": "Retailer Agreement", "href": "/legal/retailer-agreement" },
+        { "text": "Distributor Agreement", "href": "/legal/distributor-agreement" }
+      ]
+    }
+  ],
+  "tiles": [
+    "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width:45px;height:45px;padding:2px;border-radius:12.5px;background:linear-gradient(#ECE8FD,#7D3BED);box-shadow:0 13px 16px rgba(125,59,237,.55);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;\">FP</span>",
+    "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width:45px;height:45px;padding:2px;border-radius:12.5px;background:linear-gradient(#E4F6F2,#17663E);box-shadow:0 13px 16px rgba(94,205,159,.55);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;\">₹</span>",
+    "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width:45px;height:45px;padding:2px;border-radius:12.5px;background:linear-gradient(#CBB6FA,#4E1DB3);box-shadow:0 13px 16px rgba(125,59,237,.45);display:inline-flex;align-items:center;justify-content:center;color:#5ECD9F;font-weight:800;font-size:13px;\">QR</span>",
+    "<span aria-hidden=\"true\" class=\"inline-block shrink-0\" style=\"width:45px;height:45px;padding:2px;border-radius:12.5px;background:linear-gradient(#5ECD9F,#1D1036);box-shadow:0 13px 16px rgba(29,16,54,.6);display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:12px;\">UPI</span>"
+  ]
+}

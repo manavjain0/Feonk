@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FeonkPay — Your Growth, Our Technology | Digital Financial Services Platform</title>
+    <meta
+      name="description"
+      content="FeonkPay (Feonk Payments) empowers local retailers, kirana stores, mobile shops, and distributors across India with digital financial services, assisted banking, bill payments, and recharges."
+    />
+    <meta name="theme-color" content="#7D3BED" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@1&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 177 171'%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M16 14C12.6863 14 10 16.6863 10 20V157H39V42H73V157H102V114H116C145.823 114 168 92.2 168 64C168 35.8 145.823 14 116 14H16ZM102 42H115C129.359 42 139.5 51.4 139.5 64C139.5 76.6 129.359 86 115 86H102V42Z' fill='%237D3BED'/%3E%3Crect x='10' y='74' width='46' height='28' rx='1.5' fill='%235ECD9F'/%3E%3C/svg%3E"
+    />
+    <style>
+      .goog-te-banner-frame.skiptranslate,
+      iframe.goog-te-banner-frame,
+      iframe.skiptranslate,
+      .VIpgJd-ZVi9od-ORHb-OEVmcd,
+      #goog-gt-tt,
+      .goog-te-balloon-frame,
+      #google_translate_element {
+        display: none !important;
+      }
+      body {
+        top: 0 !important;
+      }
+      .goog-text-highlight {
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+
+      /* Prevent flash of untranslated English while Google Translate applies chosen language */
+      html[data-translating="true"] #root {
+        opacity: 0 !important;
+        visibility: hidden !important;
+      }
+      #root {
+        transition: opacity 0.28s ease;
+      }
+      #lang-transition-curtain {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        background: #ffffff;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.25s ease;
+      }
+      html[data-translating="true"] #lang-transition-curtain {
+        display: flex;
+        opacity: 1;
+        pointer-events: auto;
+      }
+      @keyframes fpLangSpin {
+        to { transform: rotate(360deg); }
+      }
+      .fp-lang-spinner {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        border: 2.5px solid #ECE8FD;
+        border-top-color: #7D3BED;
+        animation: fpLangSpin 0.7s linear infinite;
+      }
+    </style>
+    <script>
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
+      window.scrollTo(0, 0);
+    </script>
+    <script>
+      (function () {
+        var m = document.cookie.match(/(?:^|;\s*)googtrans=([^;]+)/);
+        if (!m) return;
+        var val = decodeURIComponent(m[1]);
+        if (!val || /\/en$/.test(val)) return;
+
+        document.documentElement.setAttribute('data-translating', 'true');
+
+        var done = false;
+        function reveal() {
+          if (done) return;
+          done = true;
+          document.documentElement.removeAttribute('data-translating');
+          if (obs) obs.disconnect();
+        }
+
+        var obs = new MutationObserver(function () {
+          var cls = document.documentElement.className || '';
+          if (cls.indexOf('translated-ltr') !== -1 || cls.indexOf('translated-rtl') !== -1) {
+            setTimeout(reveal, 120);
+          }
+        });
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+
+        // Safety fallback so page always reveals even if network is slow/offline
+        setTimeout(reveal, 2800);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="lang-transition-curtain" class="notranslate" aria-hidden="true">
+      <div class="fp-lang-spinner"></div>
+    </div>
+    <div id="google_translate_element" aria-hidden="true"></div>
+    <div id="root"></div>
+    <script>
+      window.googleTranslateElementInit = function () {
+        if (window.google && window.google.translate) {
+          new window.google.translate.TranslateElement(
+            {
+              pageLanguage: 'en',
+              includedLanguages: 'en,hi,mr,gu,ta,te,bn,kn',
+              autoDisplay: false,
+            },
+            'google_translate_element'
+          );
+        }
+      };
+    </script>
+    <script
+      async
+      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

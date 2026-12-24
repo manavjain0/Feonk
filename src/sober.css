@@ -1,0 +1,558 @@
+/* Sober office-style theme for the header and hero.
+   To undo: remove `import './sober.css';` from App.tsx. */
+
+/* ---------- Header ---------- */
+header.no-print { box-shadow: none !important; }
+header.no-print a.pill-btn {
+  background: #6A2BD9 !important;
+  border-radius: 6px !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+header.no-print a.pill-btn { transition: background-color 0.25s ease, color 0.25s ease !important; }
+header.no-print a.pill-btn:hover { background: #6A2BD9 !important; color: #ffffff !important; }
+
+/* ---------- Hero copy ---------- */
+.captured-landing .revenueos-for-subscription-root #revenue-hero { background: #ffffff; }
+
+.captured-landing .revenueos-for-subscription-root .announcement {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  color: #4b5563;
+  transform: none;
+}
+.captured-landing .revenueos-for-subscription-root .announcement::after { display: none; }
+.captured-landing .revenueos-for-subscription-root .announcement > span {
+  background: #f3f4f6;
+  border-color: #e5e7eb;
+  color: #1e2a44;
+}
+
+.captured-landing .revenueos-for-subscription-root .intro h1 {
+  font-size: clamp(34px, 3.4vw, 54px) !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -0.02em !important;
+  color: #111827;
+}
+.captured-landing .revenueos-for-subscription-root .intro .gradient,
+.captured-landing .revenueos-for-subscription-root .intro .apps {
+  background: none;
+  color: #1e2a44;
+}
+
+/* FP logo tile sits between the words with its own space */
+.captured-landing .revenueos-for-subscription-root .intro h1 .hero-icon {
+  width: 1.05em !important;
+  margin: 0 0.24em !important;
+}
+.captured-landing .revenueos-for-subscription-root .intro h1 .hero-icon .mark {
+  width: 1.05em !important;
+  height: 1.05em !important;
+  bottom: -0.2em !important;
+  border-radius: 0.22em !important;
+  transform: none;
+  animation: none;
+  box-shadow: none;
+}
+
+/* Points and description under the heading */
+.captured-landing .revenueos-for-subscription-root .hero-points {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: 8px;
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  font-size: 18px;
+  font-weight: 500;
+  color: #111827;
+}
+.captured-landing .revenueos-for-subscription-root .hero-points li + li {
+  border-left: 1px solid #d1d5db;
+  margin-left: 16px;
+  padding-left: 16px;
+}
+.captured-landing .revenueos-for-subscription-root .hero-support p {
+  max-width: 520px;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #5b6072;
+}
+
+/* Desktop: hero fills one screen, with a larger photo */
+@media (min-width: 1024px) {
+  .captured-landing .revenueos-for-subscription-root .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    min-height: 100svh;
+    box-sizing: border-box;
+    padding-top: 90px !important;
+    padding-bottom: 24px;
+  }
+  .captured-landing .revenueos-for-subscription-root .intro { width: 100%; }
+  .captured-landing .revenueos-for-subscription-root .intro-left { max-width: 50% !important; }
+  .captured-landing .revenueos-for-subscription-root .feonk-hero-bg-visual {
+    top: 66px !important;
+    width: 50% !important;
+    height: calc(100vh - 66px) !important;
+    height: calc(100svh - 66px) !important;
+    min-height: 480px;
+  }
+  .captured-landing .revenueos-for-subscription-root .feonk-hero-bg-visual img {
+    width: 100% !important;
+    margin-left: 0 !important;
+    object-position: 40% 20% !important;
+  }
+  .captured-landing .revenueos-for-subscription-root .feonk-hero-right-fade {
+    background:
+      linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 18%),
+      linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0) 12%) !important;
+  }
+  .captured-landing .revenueos-for-subscription-root .hero-band { margin-top: 0 !important; }
+}
+
+/* Main button solid navy, second button stays white */
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child {
+  background: #6A2BD9;
+  border-color: #6A2BD9;
+  color: #ffffff;
+}
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child > span:last-child { color: #ffffff; }
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child > span:last-child > span { background: #ffffff; }
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child:hover > span:last-child,
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child:focus-visible > span:last-child { color: #ffffff; }
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child:hover > span:last-child > span,
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child:focus-visible > span:last-child > span { background: #5ECD9F; }
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child {
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child:hover,
+.captured-landing .revenueos-for-subscription-root .hero-actions > a:first-child:focus-visible {
+  background: #6A2BD9;
+  border-color: #6A2BD9;
+  color: #ffffff;
+}
+
+/* ---------- Product preview band ---------- */
+.captured-landing .revenueos-for-subscription-root .hero-band {
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+}
+.captured-landing .revenueos-for-subscription-root .aurora,
+.captured-landing .revenueos-for-subscription-root .pixels,
+.captured-landing .revenueos-for-subscription-root .notch,
+.captured-landing .revenueos-for-subscription-root .hero-fade,
+.captured-landing .revenueos-for-subscription-root .viewport-frost { display: none !important; }
+
+.captured-landing .revenueos-for-subscription-root .art { top: 48px; }
+
+.captured-landing .revenueos-for-subscription-root .showcase {
+  background: #ffffff !important;
+  border: 1px solid #dfe3e8 !important;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, 0.07) !important;
+  backdrop-filter: none;
+}
+
+@media (min-width: 1151px) {
+  .captured-landing .revenueos-for-subscription-root .hero-band { height: 766px; }
+}
+
+/* ---------- One continuous page background ---------- */
+html,
+body,
+.captured-landing {
+  background: #ffffff;
+}
+
+/* ---------- Colour fills per section ---------- */
+/* Hero: soft violet to mint wash */
+.captured-landing .revenueos-for-subscription-root,
+.captured-landing .revenueos-for-subscription-root #revenue-hero {
+  background: linear-gradient(135deg, #EFE8FE 0%, #E7F4FB 55%, #E4F6F0 100%);
+}
+.captured-landing .revenueos-for-subscription-root .hero-band { background: transparent; }
+.captured-landing .revenueos-for-subscription-root .hero-band { border-top: 0; }
+
+/* Home page sections: each gets its own soft tint (dark sections keep their colour) */
+.captured-landing .trusted-by-app-publishers-root { background: #E4F6F0; }                 /* mint */
+.captured-landing .customer-success-stories-root,
+.captured-landing .customer-success-stories-root #customer-stories { background: #E8F0FF; } /* sky */
+.captured-landing .adapty-at-scale-root { background: #FFEFE3; }                           /* peach */
+.captured-landing .industry-recognition-and-root,
+.captured-landing .industry-recognition-and-root #recognition { background: #FBE9F3; }     /* pink */
+.captured-landing .glam-ai-testimonial-root { background: #FFF6D6; }                       /* butter */
+.captured-landing .more-ways-to-grow-root { background: #ECE6FD; }                         /* lavender */
+.captured-landing .agent-workspace-root { background: #E4F6F0; }                           /* mint */
+.captured-landing .customer-stories-root { background: #E8F0FF; }                          /* sky */
+.captured-landing .revenueos-closing-call-to-root main { background: #FFEFE3; }            /* peach */
+
+/* Inner pages, login and dashboards: section fills rotate through the same tints */
+#root main section.bg-white:nth-of-type(4n+1),
+#root main section.bg-\[\#F7F5FB\]:nth-of-type(4n+1) { background-color: #EFE8FE; }
+#root main section.bg-white:nth-of-type(4n+2),
+#root main section.bg-\[\#F7F5FB\]:nth-of-type(4n+2) { background-color: #E4F6F0; }
+#root main section.bg-white:nth-of-type(4n+3),
+#root main section.bg-\[\#F7F5FB\]:nth-of-type(4n+3) { background-color: #E8F0FF; }
+#root main section.bg-white:nth-of-type(4n),
+#root main section.bg-\[\#F7F5FB\]:nth-of-type(4n) { background-color: #FFEFE3; }
+
+/* Photo fades into the same colour */
+.captured-landing .revenueos-for-subscription-root .feonk-hero-right-fade {
+  background:
+    linear-gradient(to right, #ffffff 0%, rgba(255, 255, 255, 0) 18%),
+    linear-gradient(to top, #ffffff 0%, rgba(255, 255, 255, 0) 14%) !important;
+}
+
+/* ---------- Professional hero text ---------- */
+.captured-landing .revenueos-for-subscription-root .announcement {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 22px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5E5871;
+}
+.captured-landing .revenueos-for-subscription-root .announcement > span {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: #6A2BD9;
+  font-size: inherit;
+  font-weight: 700;
+  letter-spacing: inherit;
+}
+.captured-landing .revenueos-for-subscription-root .announcement > span::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 13px;
+  margin: 0 14px;
+  background: #D6D0E6;
+  vertical-align: -2px;
+}
+.captured-landing .revenueos-for-subscription-root .announcement > i { display: none; }
+
+.captured-landing .revenueos-for-subscription-root .intro h1 {
+  font-size: clamp(36px, 3.5vw, 56px) !important;
+  font-weight: 600 !important;
+  line-height: 1.14 !important;
+  letter-spacing: -0.028em !important;
+  color: #1C1136;
+  margin: 0 0 26px !important;
+}
+.captured-landing .revenueos-for-subscription-root .intro .gradient,
+.captured-landing .revenueos-for-subscription-root .intro .apps {
+  background: none;
+  color: #1C1136;
+}
+
+.captured-landing .revenueos-for-subscription-root .hero-points {
+  column-gap: 28px;
+  row-gap: 8px;
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #1C1136;
+}
+.captured-landing .revenueos-for-subscription-root .hero-points li {
+  display: inline-flex;
+  align-items: center;
+}
+.captured-landing .revenueos-for-subscription-root .hero-points li::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #5ECD9F;
+  flex-shrink: 0;
+}
+.captured-landing .revenueos-for-subscription-root .hero-points li + li {
+  border-left: 0;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.captured-landing .revenueos-for-subscription-root .hero-support p {
+  max-width: 500px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #5E5871;
+}
+.captured-landing .revenueos-for-subscription-root .hero-actions { margin-top: 32px; }
+
+/* ---------- (halo removed: hero background is now coloured, grid is gone) ---------- */
+.captured-landing .revenueos-for-subscription-root #revenue-hero { position: relative; overflow: hidden; }
+
+/* ---------- Hero text uses Geist ---------- */
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy,
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy h1,
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy h1 span,
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy p,
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy li,
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy a.announcement,
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy a.announcement span {
+  font-family: 'Geist', system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+}
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy h1 {
+  font-weight: 600 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.05 !important;
+}
+
+/* ---------- Larger, bolder hero heading ---------- */
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy h1 {
+  font-size: clamp(44px, 4.7vw, 78px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.045em !important;
+  line-height: 1.06 !important;
+}
+@media (min-width: 1024px) {
+  .captured-landing .revenueos-for-subscription-root .intro-left { max-width: 58% !important; }
+}
+
+/* ---------- Hero photo: smaller, inset to the page margins, faded on every side ---------- */
+.captured-landing .revenueos-for-subscription-root #revenue-hero .feonk-hero-bg-visual {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%) !important;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 24%, #000 76%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 24%, #000 76%, transparent 100%) !important;
+  -webkit-mask-composite: source-in !important;
+  mask-composite: intersect !important;
+}
+.captured-landing .revenueos-for-subscription-root #revenue-hero .feonk-hero-bg-visual img {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  object-fit: cover !important;
+}
+.captured-landing .revenueos-for-subscription-root #revenue-hero .feonk-hero-right-fade { display: none !important; }
+
+@media (min-width: 1024px) {
+  .captured-landing .revenueos-for-subscription-root #revenue-hero .feonk-hero-bg-visual {
+    right: var(--edge-pad) !important;
+    left: auto !important;
+    width: min(42%, 720px) !important;
+    height: min(66svh, 600px) !important;
+    min-height: 420px !important;
+    top: calc(50% + 33px) !important;
+    transform: translateY(-50%);
+  }
+  .captured-landing .revenueos-for-subscription-root #revenue-hero .feonk-hero-bg-visual img {
+    width: 100% !important;
+    height: 100% !important;
+    margin-left: 0 !important;
+    object-position: 45% 25% !important;
+  }
+  .captured-landing .revenueos-for-subscription-root .intro-left { max-width: 56% !important; }
+}
+
+/* ---------- Shift hero text to the right ---------- */
+.captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy {
+  padding-left: calc(var(--edge-pad) + clamp(16px, 4vw, 80px)) !important;
+}
+
+/* ---------- Site-wide gradient background ----------
+   One fixed layer behind every page; light section fills are transparent.
+   To undo: delete everything from this comment to the end of the file. */
+:root {
+  --site-gradient: #ffffff;
+}
+html { background: #ffffff; }
+body,
+.captured-landing { background: transparent; }
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--site-gradient);
+}
+
+/* Home page sections */
+.captured-landing .revenueos-for-subscription-root,
+.captured-landing .revenueos-for-subscription-root #revenue-hero,
+.captured-landing .trusted-by-app-publishers-root,
+.captured-landing .customer-success-stories-root,
+.captured-landing .customer-success-stories-root #customer-stories,
+.captured-landing .adapty-at-scale-root,
+.captured-landing .industry-recognition-and-root,
+.captured-landing .industry-recognition-and-root #recognition,
+.captured-landing .glam-ai-testimonial-root,
+.captured-landing .more-ways-to-grow-root,
+.captured-landing .agent-workspace-root,
+.captured-landing .customer-stories-root,
+.captured-landing .revenueos-closing-call-to-root main { background: transparent; }
+
+/* Inner pages, login and dashboards */
+#root main section.bg-white:nth-of-type(n),
+#root main section.bg-\[\#F7F5FB\]:nth-of-type(n),
+#root main > div.bg-white,
+#root main > div.bg-\[\#F7F5FB\],
+#root div.min-h-screen.bg-white,
+#root div.min-h-screen.bg-\[\#F7F5FB\],
+#root footer.bg-white { background-color: transparent; }
+
+/* ---------- Multi-language Indic Script Typography & Layout Safety ----------
+   Activates automatically whenever Google Translate translates the site into
+   Hindi, Marathi, Gujarati, Tamil, Telugu, Bengali, or Kannada so longer words
+   and taller matras never clip, overlap, or break card alignment. */
+html.translated-ltr body,
+html.translated-ltr #root {
+  font-family:
+    'Geist',
+    'Noto Sans Devanagari',
+    'Noto Sans Gujarati',
+    'Noto Sans Tamil',
+    'Noto Sans Telugu',
+    'Noto Sans Bengali',
+    'Noto Sans Kannada',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  overflow-wrap: break-word;
+}
+
+/* Give Indic headings breathing room so upper/lower vowel signs (matras) never clip */
+html.translated-ltr h1,
+html.translated-ltr h2,
+html.translated-ltr h3 {
+  line-height: 1.26 !important;
+  letter-spacing: -0.01em !important;
+  text-wrap: balance;
+}
+
+html.translated-ltr p,
+html.translated-ltr li {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+/* Navbar: tighten spacing & font size slightly so all links stay on 1 crisp row */
+html.translated-ltr header.no-print nav a {
+  font-size: 13px !important;
+  padding-left: 8px !important;
+  padding-right: 8px !important;
+  white-space: nowrap;
+}
+html.translated-ltr header.no-print nav ul {
+  gap: 2px !important;
+}
+html.translated-ltr header.no-print a.pill-btn,
+html.translated-ltr header.no-print button {
+  font-size: 13px !important;
+}
+
+/* Hero section: scale heading cleanly so long Tamil/Telugu/Kannada/Hindi lines fit left half */
+html.translated-ltr .captured-landing .revenueos-for-subscription-root #revenue-hero .hero-copy h1 {
+  font-size: clamp(30px, 3.35vw, 54px) !important;
+  line-height: 1.24 !important;
+  letter-spacing: -0.015em !important;
+}
+html.translated-ltr .captured-landing .revenueos-for-subscription-root .hero-points {
+  font-size: 14px !important;
+  column-gap: 18px !important;
+}
+html.translated-ltr .captured-landing .revenueos-for-subscription-root .hero-support p {
+  font-size: 15.5px !important;
+  line-height: 1.7 !important;
+}
+
+/* ScrollFloatIntro ("Always protected. Always accounted for.") */
+html.translated-ltr .scroll-float-intro-root .sfi-heading-text {
+  font-size: clamp(1.65rem, 3.4vw, 3rem) !important;
+  line-height: 1.26 !important;
+}
+html.translated-ltr .scroll-float-intro-root .sfi-italic-sweep .ist-p {
+  font-size: clamp(18px, 1.85vw, 25px) !important;
+  line-height: 1.42 !important;
+}
+
+/* Customer Success Stories & Industry Recognition cards: prevent fixed-height overflow */
+html.translated-ltr .customer-success-stories-root .intro h2,
+html.translated-ltr .industry-recognition-and-root h2 {
+  font-size: clamp(26px, 2.8vw, 38px) !important;
+  line-height: 1.28 !important;
+}
+html.translated-ltr .industry-recognition-and-root .glow-card {
+  height: auto !important;
+  min-height: 440px !important;
+}
+html.translated-ltr .industry-recognition-and-root .glow-content {
+  height: auto !important;
+  min-height: 396px !important;
+  padding: 24px 24px !important;
+}
+html.translated-ltr .industry-recognition-and-root .glow-content h3 {
+  font-size: 20px !important;
+}
+html.translated-ltr .industry-recognition-and-root .glow-content p,
+html.translated-ltr .industry-recognition-and-root .glow-content li {
+  font-size: 13.5px !important;
+  line-height: 1.5 !important;
+}
+
+/* Card Fan Roller (Smart tools for everyday decisions): fit longer card copy cleanly */
+html.translated-ltr .trusted-by-app-publishers-root h2 {
+  font-size: clamp(22px, 2.2vw, 32px) !important;
+  line-height: 1.28 !important;
+}
+html.translated-ltr .trusted-by-app-publishers-root .fan span {
+  line-height: 1.35 !important;
+}
+
+/* Stats Band: let captions grow naturally without clipping */
+html.translated-ltr .feonk-stats-band-root p,
+html.translated-ltr .feonk-stats-band-root dt {
+  min-height: auto !important;
+  line-height: 1.55 !important;
+}
+
+/* StaggerTestimonials ("Voices from the counter"): keep quote above bottom attribution */
+html.translated-ltr .feonk-voices-root h3 {
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Services Page (ServicePay): give uppercase/Indic headings clean line-height */
+html.translated-ltr .servicepay-page-root .orbital-headline {
+  font-size: clamp(28px, 3.6vw, 48px) !important;
+  line-height: 1.24 !important;
+}
+html.translated-ltr .servicepay-page-root .lower-headline {
+  font-size: clamp(26px, 3.2vw, 44px) !important;
+  line-height: 1.25 !important;
+}
+html.translated-ltr .servicepay-page-root h2,
+html.translated-ltr .servicepay-page-root h3 {
+  text-transform: none !important;
+}
+
+/* Customer Stories expandable cards */
+html.translated-ltr .customer-stories-root blockquote {
+  font-size: 17px !important;
+  line-height: 1.48 !important;
+  min-height: 0 !important;
+}
+
+/* Pushpin Tear Footer: slightly compact link sizing so columns fit cleanly above tear */
+html.translated-ltr .tpf-col a {
+  font-size: 13px !important;
+  line-height: 1.45 !important;
+}

@@ -1,0 +1,41 @@
+.hero-rings {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #7D3BED;
+  container-type: size;
+}
+
+.hero-rings__canvas {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 100cqh);
+  height: max(100cqw, 100cqh);
+  transform: translate3d(-50%, -50%, 0);
+  pointer-events: none;
+}
+
+.hero-rings__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  transform-origin: center center;
+  will-change: transform;
+  backface-visibility: hidden;
+  animation-name: hero-ring-spin;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes hero-ring-spin {
+  from {
+    transform: rotate3d(0, 0, 1, 0deg);
+  }
+  to {
+    transform: rotate3d(0, 0, 1, 360deg);
+  }
+}

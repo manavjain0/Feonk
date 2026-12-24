@@ -1,0 +1,47 @@
+@font-face{font-family:'Red Hat Display';src:url('https://assets.21st.dev/42nd/studio/01d5186faea1333decd92456a400e62fc7d50b441b281fa434751b942100760e/assets/red-hat-display.ttf') format('truetype');font-weight:300 900;font-style:normal;font-display:swap}
+@font-face{font-family:Tenon;src:url('https://assets.21st.dev/42nd/studio/01d5186faea1333decd92456a400e62fc7d50b441b281fa434751b942100760e/assets/tenon.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+
+.industry-recognition-and-root {
+  isolation: auto;
+  display: block;
+}
+
+@scope (.industry-recognition-and-root) {
+  *{box-sizing:border-box}
+  :scope{margin:0;background:white;color:#190f36;font-family:Tenon,Arial,sans-serif}
+  img{display:block;max-width:100%;height:auto}
+  #recognition{padding:24px 0;background:white;contain:layout style}
+  .container{width:100%;max-width:1280px;margin:0 auto;padding:0 32px}
+  .heading-wrap{max-width:1024px;margin:0 auto 24px}
+  h2{font-family:'Red Hat Display',sans-serif;font-size:44px;font-weight:700;line-height:1.25;text-align:center;text-wrap:balance;margin:0}
+  .highlight{position:relative;display:inline-block;color:transparent;-webkit-text-fill-color:transparent;background-image:linear-gradient(to bottom right,#7441f7,#9973fa);background-clip:text;-webkit-background-clip:text}
+  .highlight-bar{position:absolute;display:block;pointer-events:none;top:50%;left:-5px;transform:translateY(-50%);width:100%;height:100%;border-left:2px solid #7441f7;overflow:hidden;opacity:0;transition:opacity .4s ease-in}
+  .highlight-fill{display:block;width:100%;height:100%;background:linear-gradient(90deg,rgba(116,65,246,.2) 54.94%,rgba(116,65,246,0) 96.77%);transform:translateX(-100%);transition:transform 1s ease-in}
+  .highlight-bar.revealed{opacity:1}
+  .revealed .highlight-fill{transform:translateX(0)}
+
+  /*
+   * Card styling: From Uiverse.io by Codewithvinay - https://uiverse.io/Codewithvinay/afraid-dodo-14
+   * MIT License, Copyright (c) Codewithvinay (Anonymous)
+   */
+  .glow-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:48px;padding:16px 0 12px}
+  .glow-card{position:relative;width:320px;height:430px;display:flex;justify-content:center;align-items:center;transition:.5s;z-index:1}
+  .glow-card::before{content:' ';position:absolute;top:0;left:50px;width:50%;height:100%;background:var(--card-gradient);border-radius:8px;transform:skewX(15deg) translateZ(0);will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .glow-card::after{content:'';position:absolute;top:0;width:50%;height:100%;background:var(--card-gradient);border-radius:8px;transform:skewX(15deg) translateZ(0);will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1);filter:blur(26px)}
+  .glow-card:hover::before,.glow-card:hover::after{transform:skewX(0deg) scaleX(1.3)}
+  .glow-card>span{display:block;position:absolute;top:0;left:0;right:0;bottom:0;z-index:5;pointer-events:none}
+  .glow-card>span::before{content:'';position:absolute;top:-40px;left:40px;width:50px;height:50px;border-radius:8px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);opacity:1;transition:.1s;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+  .glow-card>span::after{content:'';position:absolute;bottom:-40px;right:40px;width:50px;height:50px;border-radius:8px;background:rgba(255,255,255,.1);backdrop-filter:blur(10px);opacity:1;transition:.5s;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+  .glow-content{position:relative;width:290px;height:384px;padding:28px 30px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);box-shadow:0 5px 15px rgba(0,0,0,.1);border-radius:8px;z-index:1;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left}
+  .glow-content h3{font-family:'Red Hat Display',sans-serif;font-size:24px;font-weight:700;color:#fff;margin:0 0 10px}
+  .glow-content p{margin:0 0 16px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.92)}
+  .glow-content ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+  .glow-content li{display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.4;color:#fff}
+  .glow-content li svg{flex:none;margin-top:2px}
+
+  @media(max-width:1279px){#recognition{padding:32px 0}.container{max-width:1024px}h2{font-size:32px}.heading-wrap{max-width:768px}}
+  @media(max-width:1023px){.container{max-width:768px}.heading-wrap{max-width:640px}}
+  @media(max-width:767px){.container{max-width:640px}.glow-cards{gap:40px}}
+  @media(max-width:639px){#recognition{padding:24px 0}.container{padding:0 20px}}
+  @media(prefers-reduced-motion:reduce){.highlight-bar,.highlight-fill{transition:none}}
+}

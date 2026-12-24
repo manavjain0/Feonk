@@ -1,0 +1,4 @@
+.footer-root {
+  isolation: isolate;
+  display: block;
+}
